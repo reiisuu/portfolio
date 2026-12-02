@@ -357,3 +357,7 @@ To fix:
 3. Experiences logos does not load. Use the image links inside the experiences / organizations in data.ts to display the company / organization image. Before outputting it, make sure to remove the background and have a consistent size with the icons to ensure that it is uniform.
 4. Projects should be clicked and have a popup containing a more detailed description of the project. The popup should have an image preview of the project, more details about the description including client / stakeholder, problem, solution, etc. (include things that are necessary). Make the animation smooth and seamless and it should blur the background a little bit upon opening of the popup. 
 5. Inside the project popup, it should have a link in the data so that if the user clicks that particular project channel, he / she gets redirected to the deployed website. 
+
+
+1. For certifications, add a credential link / id in the data.ts and make sure it is clickable so that the visitor will be redirected to the link verifying my certification's credential.
+2. Add the ability to highlight keywords in details and descriptions for the visitors to have an easier time reading. 

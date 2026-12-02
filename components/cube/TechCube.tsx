@@ -34,6 +34,7 @@ type IconFn = (ctx: CanvasRenderingContext2D, cx: number, cy: number, s: number,
 
 interface Tech {
   name: string;
+  category: string;
   icon: IconFn;
   color: string;
 }
@@ -184,6 +185,7 @@ function iconForTech(name: string, label: string): IconFn {
 // is represented by the sticker assignment and tooltip.
 export const TECHS: Tech[] = DATA_TECHS.map((tech) => ({
   name: tech.name,
+  category: tech.category,
   icon: iconForTech(tech.name, tech.icon),
   color: tech.color,
 }));
@@ -665,7 +667,7 @@ export function TechCube() {
   const [resetKey, setResetKey] = useState(0);
   const [shuffleRequest, setShuffleRequest] = useState(0);
   const [tooltip, setTooltip] = useState<{ x: number; y: number; techIndex: number } | null>(null);
-  const controls = useMemo(() => `CURRENT TECHSTACKS`, []);
+  const controls = useMemo(() => `SECURITY & CLOUD // LANGUAGES // WEB & DATABASES`, []);
 
   return (
     <div className="relative h-full w-full max-w-[30rem] sm:h-[30rem] lg:h-full lg:min-h-0 lg:max-w-none">
@@ -684,6 +686,7 @@ export function TechCube() {
             className="mr-1 inline-block h-2 w-2 rounded-full"
             style={{ backgroundColor: TECHS[tooltip.techIndex].color }}
           />
+          <span className="text-accent">{TECHS[tooltip.techIndex].category} {"//"}</span>{" "}
           {TECHS[tooltip.techIndex].name}
         </div>
       )}

@@ -6,13 +6,13 @@ import { IconButton } from "@/components/ui/IconButton";
 
 export function LinksSection({ items }: { items: LinkItem[] }) {
   return (
-    <div className="grid min-w-0 grid-cols-2 gap-2 sm:gap-3" aria-label="Social links">
+    <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4" aria-label="Social links">
       {items.map((item) => (
         <IconButton
           key={item.label}
           href={item.href}
           label={item.label}
-          className="h-11 min-w-0 w-full justify-start gap-2 px-2.5 sm:h-14 sm:gap-3 sm:px-4"
+          className="h-12 min-w-0 w-full justify-start gap-3 px-4 sm:h-16 sm:gap-4 sm:px-5"
         >
           {item.icon === "resume" && <FileText size={21} strokeWidth={1.6} />}
           {item.icon === "mail" && <Mail size={21} strokeWidth={1.6} />}

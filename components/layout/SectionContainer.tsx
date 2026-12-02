@@ -4,31 +4,31 @@ import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { DotMatrixText } from "@/components/ui/DotMatrixText";
-import { Highlight } from "@/components/ui/Highlight";
 import { ProjectCarousel } from "@/components/projects/ProjectCarousel";
 import { GlyphMeter } from "@/components/education/GlyphMeter";
 import { ExperienceList } from "@/components/experience/ExperienceList";
 import { CertificationFolders } from "@/components/certifications/CertificationFolders";
-import { bio, certCategories, education, experience, organizations, photo, projects } from "@/lib/data";
+import { ResourceGrid } from "@/components/resources/ResourceGrid";
+import { bio, certCategories, ctfCompetitions, education, experience, organizations, photo, projects } from "@/lib/data";
 
 export function SectionContainer({ activeTab }: { activeTab: string }) {
   const label = activeTab.toUpperCase();
   return (
-    <section id="portfolio-sections" className="mx-auto h-[calc(100svh-7rem)] min-h-[32rem] w-full max-w-5xl scroll-mt-28 px-[clamp(0.75rem,5vw,2rem)] pb-8 pt-6 sm:pt-8 lg:h-auto lg:min-h-[calc(100svh-4rem)] lg:px-10 lg:pt-16">
+    <section id="portfolio-sections" className="mx-auto h-[calc(100svh-5rem)] min-h-[38rem] w-full max-w-6xl scroll-mt-28 px-[clamp(1rem,5vw,2.5rem)] pb-10 pt-8 sm:pb-12 sm:pt-10 lg:px-10 lg:pb-14 lg:pt-12">
       <AnimatePresence mode="wait">
         <motion.div
           key={activeTab}
-          className="h-full"
+          className="h-full min-h-0"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.15 }}
         >
-          <GlassPanel className="flex h-full min-w-0 flex-col overflow-y-auto overscroll-contain p-[clamp(1rem,5vw,2.5rem)] [scrollbar-color:var(--accent)_transparent] [scrollbar-width:thin] lg:h-[calc(100svh-11rem)]">
-            <DotMatrixText className="shrink-0 text-xl text-accent sm:text-2xl">{label}</DotMatrixText>
+          <GlassPanel className="flex h-full min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain p-[clamp(1.25rem,4vw,3rem)] [scrollbar-color:var(--accent)_transparent] [scrollbar-width:thin]">
+            <DotMatrixText className="shrink-0 text-3xl text-accent sm:text-4xl">{label}</DotMatrixText>
             {activeTab === "about" ? (
-              <div className="mt-6 grid min-w-0 gap-6 md:mt-8 md:grid-cols-[minmax(14rem,0.8fr)_minmax(0,1.2fr)] md:items-center md:gap-10">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-foreground/15 bg-foreground/[0.06]">
+              <div className="mt-8 grid min-w-0 gap-8 md:mt-10 md:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)] md:items-center md:gap-12">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-foreground/15 bg-foreground/[0.06]">
                   <Image
                     src={photo}
                     alt="Portrait"
@@ -39,14 +39,10 @@ export function SectionContainer({ activeTab }: { activeTab: string }) {
                 </div>
                 <div className="space-y-5">
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-foreground/50">
-                    Bio // Placeholder
+                    Profile // Builder-defender
                   </p>
-                  <p className="max-w-xl text-sm leading-7 text-foreground/70 sm:text-base">
+                  <p className="max-w-2xl text-base leading-8 text-foreground/70 sm:text-lg sm:leading-9">
                     {bio}
-                  </p>
-                  <p className="max-w-xl text-sm leading-7 text-foreground/70 sm:text-base">
-                    Add a short introduction here about your background, interests, and the kind of
-                    <Highlight> software you build</Highlight>.
                   </p>
                 </div>
               </div>
@@ -58,13 +54,21 @@ export function SectionContainer({ activeTab }: { activeTab: string }) {
               </div>
             ) : activeTab === "experience" ? (
               <ExperienceList workEntries={experience} organizationEntries={organizations} />
+            ) : activeTab === "ctfs" ? (
+              <ExperienceList
+                workEntries={ctfCompetitions}
+                organizationEntries={[]}
+                showCategories={false}
+              />
             ) : activeTab === "certifications" ? (
               <div className="flex flex-1 items-center">
                 <CertificationFolders categories={certCategories} />
               </div>
+            ) : activeTab === "resources" ? (
+              <ResourceGrid />
             ) : (
               <p className="mt-6 max-w-xl text-sm leading-6 text-foreground/60 sm:mt-8 sm:text-base sm:leading-normal">
-                TODO: fill in the {activeTab} content in <code className="text-accent">lib/data.ts</code>.
+                This portfolio section is not configured.
               </p>
             )}
           </GlassPanel>

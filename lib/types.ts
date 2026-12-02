@@ -11,11 +11,16 @@ export interface ExperienceEntry {
   role: string;
   period: string;
   achievements: string[];
+  actionLinks?: {
+    label: string;
+    href: string;
+  }[];
 }
 
 export interface Project {
   slug: string;
   title: string;
+  category: string;
   description: string;
   stack: string[];
   image: string;
@@ -32,6 +37,7 @@ export interface Certification {
   name: string;
   issuer: string;
   date: string;
+  description?: string;
   credentialUrl?: string;
   icon?: string;
 }
@@ -52,6 +58,7 @@ export interface TechItem {
   name: string;
   icon: string;
   color: string;
+  category: "Cybersecurity & Cloud" | "Languages" | "Web & Databases";
 }
 
 export interface NavItem {
