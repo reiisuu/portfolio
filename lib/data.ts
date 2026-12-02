@@ -22,9 +22,9 @@ export const links: LinkItem[] = [
 ];
 
 export const LINKEDIN_POST_URLS = {
-  packetCapture: "[LINKEDIN_POST_URL]",
-  d4rkc0de: "",
-  redReaper: "",
+  packetCapture: "https://lnkd.in/p/gTj-zthB",
+  d4rkc0de: "https://lnkd.in/p/ggqc8QbM",
+  redReaper: "https://lnkd.in/p/gmjg95SM",
 };
 
 function linkedinPostAction(url: string) {
